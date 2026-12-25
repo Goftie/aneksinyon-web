@@ -2,12 +2,14 @@
 /* eslint-disable @next/next/no-img-element -- wireframe ใช้ภาพจาก UAT ตรง ๆ ยังไม่ผ่าน next/image */
 import type { ReactNode } from "react";
 import type { Photo as PhotoData } from "@/data/home";
+import { useLang } from "./lang";
 
 /** หัวข้อไทย: ใส่ | คั่นวลีที่ห้ามตัดกลางบรรทัด */
 export const Phrases = ({ text }: { text: string }) => text.split("|").map((p) => <span key={p} className="inline-block whitespace-pre-wrap">{p}</span>);
 
 /** ภาพจาก UAT ถ้าโหลดไม่ได้จะสลับไปใช้ภาพในเครื่อง */
 export function Photo({ photo, className = "", eager, focus }: { photo: PhotoData; className?: string; eager?: boolean; focus?: string }) {
+  const { t } = useLang();
   const swap = (el: HTMLImageElement) => {
     if (el.dataset.swapped) return;
     el.dataset.swapped = "1";
@@ -20,7 +22,7 @@ export function Photo({ photo, className = "", eager, focus }: { photo: PhotoDat
         if (el?.complete && el.naturalWidth === 0) swap(el);
       }}
       src={photo.src}
-      alt={photo.alt}
+      alt={t(photo.alt)}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={(e) => swap(e.currentTarget)}
